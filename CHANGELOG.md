@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.13 — 2026-11-15
+
+- Preserve the selected profile sorting order during full-profile loading.
+- Normalize Emoji.gg's legacy profile links that place `page` and `sort` parameters after an ampersand in the path.
+- Use the normalized profile route for loader detection, count discovery, pagination requests, and saved load state.
+
 ## 1.2.12 — 2026-11-13
 
 - Stabilize the widget's scroll controls when Emoji.gg resizes or updates the page after load.

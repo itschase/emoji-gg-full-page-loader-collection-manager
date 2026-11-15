@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Emoji.gg Full Page Loader & Collection Manager
 // @namespace    emoji.gg.full-page-loader
-// @version      1.2.12
+// @version      1.2.13
 // @description  Fast full-page loading for Emoji.gg profiles and listings, with previews, cross-tab collection management, and efficient pack submission.
 // @author       Chase (itschase)
 // @license      MIT
@@ -26,12 +26,25 @@
   const PROFILE_END_CHECK_WAIT_MS = 400;
   const COLLECTION_STORAGE_KEY = 'collection';
   const COLLECTION_SYNC_CHANNEL = 'emoji-gg-loader-collection';
-  const ONE_SHOT_KEY = `emoji-gg-full-load:${location.pathname}${location.search}`;
+  const normalizeEmojiGgUrl = input => {
+    const url = new URL(input, location.origin);
+    const legacy = url.pathname.match(/^(.+?)&((?:page|sort)=[^#]+)$/);
+    if (legacy) {
+      url.pathname = legacy[1];
+      for (const [key, value] of new URLSearchParams(legacy[2])) {
+        if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+      }
+    }
+    return url;
+  };
+  const routeUrl = normalizeEmojiGgUrl(location.href);
+  const routePath = routeUrl.pathname;
+  const ONE_SHOT_KEY = `emoji-gg-full-load:${routePath}${routeUrl.search}`;
   const LISTING_READY_KEY = `${ONE_SHOT_KEY}:ready`;
-  const isProfile = /^\/user\/[^/]+\/?$/.test(location.pathname);
-  const isProfilePacks = /^\/user\/[^/]+\/packs\/?$/.test(location.pathname);
+  const isProfile = /^\/user\/[^/]+\/?$/.test(routePath);
+  const isProfilePacks = /^\/user\/[^/]+\/packs\/?$/.test(routePath);
   const isParallelProfile = isProfile || isProfilePacks;
-  const isListing = isProfilePacks || location.pathname === '/' || /^\/(emojis|stickers|category|packs|search)(?:\/|$)/.test(location.pathname);
+  const isListing = isProfilePacks || routePath === '/' || /^\/(emojis|stickers|category|packs|search)(?:\/|$)/.test(routePath);
   const hasLoader = isProfile || isListing;
 
   let running = false;
@@ -66,10 +79,10 @@
   const countCards = () => document.querySelectorAll(CARD_SELECTOR).length;
   const getProfileExpectedCount = () => {
     if (!isProfile) return null;
-    const profilePath = location.pathname.replace(/\/$/, '');
+    const profilePath = routePath.replace(/\/$/, '');
     const emojiTab = [...document.querySelectorAll('a.nav-link')].find(link => {
       try {
-        return new URL(link.href, location.href).pathname.replace(/\/$/, '') === profilePath
+        return normalizeEmojiGgUrl(link.href).pathname.replace(/\/$/, '') === profilePath
           && /^\s*Emojis\b/i.test(link.textContent)
           && Boolean(link.querySelector('.badge'));
       } catch {
@@ -776,8 +789,8 @@
       && Boolean(element.offsetWidth || element.offsetHeight || element.getClientRects().length));
 
   const getProfilePageUrl = page => {
-    const sort = new URL(location.href).searchParams.get('sort') || 'recent';
-    const url = new URL(location.href);
+    const url = normalizeEmojiGgUrl(location.href);
+    const sort = url.searchParams.get('sort') || 'recent';
     url.searchParams.set('page', String(page));
     url.searchParams.set('sort', sort);
     return url.href;
@@ -868,7 +881,7 @@
 
     // The site sometimes creates the button only after reaching the bottom.
     // Re-query it rather than relying on a reference captured before scrolling.
-    for (let attempt = 0; attempt < (location.pathname === '/' ? 30 : 2) && !cancelled; attempt += 1) {
+    for (let attempt = 0; attempt < (routePath === '/' ? 30 : 2) && !cancelled; attempt += 1) {
       const loadMore = findLoadMore();
       if (loadMore) {
         loadMore.scrollIntoView({ block: 'center', behavior: 'auto' });
