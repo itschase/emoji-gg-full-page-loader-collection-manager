@@ -3,6 +3,7 @@
 [![Install: Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-315CA8?style=for-the-badge&labelColor=24283B)](https://greasyfork.org/en/scripts/604991-emoji-gg-full-page-loader-collection-manager)
 [![Platform: Browser userscript](https://img.shields.io/badge/Platform-Browser%20userscript-6D4292?style=for-the-badge&labelColor=24283B)](#requirements-and-installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-49566D?style=for-the-badge&labelColor=24283B)](LICENSE)
+[![Support Chase on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Chase-A83B55?style=for-the-badge&logo=kofi&logoColor=white&labelColor=24283B)](https://ko-fi.com/itschase)
 
 **Load more of Emoji.gg with less waiting—and turn your loaded page into a convenient workspace for creating collections.**
 
