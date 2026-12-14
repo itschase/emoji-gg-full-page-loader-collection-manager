@@ -1,5 +1,10 @@
 # Emoji.gg Full Page Loader & Collection Manager
 
+[![Install: Greasy Fork](https://img.shields.io/badge/Install-Greasy%20Fork-315CA8?style=for-the-badge&labelColor=24283B)](https://greasyfork.org/en/scripts/604991-emoji-gg-full-page-loader-collection-manager)
+[![Platform: Browser userscript](https://img.shields.io/badge/Platform-Browser%20userscript-6D4292?style=for-the-badge&labelColor=24283B)](#requirements-and-installation)
+[![License: MIT](https://img.shields.io/badge/License-MIT-49566D?style=for-the-badge&labelColor=24283B)](LICENSE)
+[![kofi: buy me a coffee](https://img.shields.io/badge/kofi-buy%20me%20a%20coffee-blue?style=for-the-badge)](https://ko-fi.com/itschase)
+
 **Load more of Emoji.gg with less waiting—and turn your loaded page into a convenient workspace for creating collections.**
 
 This userscript adds fast, optional full-page loading to Emoji.gg profiles, profile packs, emoji and sticker listings, searches, and categories. A compact collection manager lets you preview selections, remove individual items, open pack submission in another tab, and start the next collection without refreshing your browsing page.
